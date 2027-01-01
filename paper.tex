@@ -39,7 +39,8 @@ larger number of vertices: a pentagon with a star attached for the positive squa
 attached for the negative one. In both graphs a leaf of the star is identified with a vertex of the cycle. We prove
 that the answer to both questions is yes, and that the minimizers are unique. More precisely, for every odd cycle
 length we find the unique graph for which the two square energies differ most among the unicyclic graphs with this
-cycle length and a given number of vertices greater than the cycle length. The proof compares matching polynomials
+cycle length and a given number of vertices greater than the cycle length. We also find the unique graph in the second
+place, and with it the graphs with the second smallest square energies. The proof compares matching polynomials
 inside an integral formula of Ning and Zeng. The same formula also gives the sign of the difference of the two square
 energies for a class of graphs with several odd cycles.
 \end{abstract}
@@ -141,6 +142,33 @@ if $r=3$, and $\splus(G)<\sminus(G)$ if $r=1$.
 Examples with $r=3$ are $K_4$, several triangles that share one edge, and several triangles that share one vertex. An example with
 $r=1$ is given by several pentagons that share one vertex. In all of them trees may be attached to the vertices.
 
+For graphs with exactly one odd cycle the theorem is contained in the earlier text \cite{GT}, which needs no assumption on
+$G-V(C)$ in this case.
+
+The last result names the second places. For odd $k\ge3$ and $n\ge k+3$ let $H_2(n,k)$ be the graph that we get from $H(n,k)$ if we
+remove one leaf at $v$ and attach it to another leaf of $v$ instead. So in $H_2(n,k)$ the vertex $v$ is joined to one vertex of the
+cycle, to $n-k-3$ leaves and to one vertex of degree $2$, whose other neighbor is a leaf. The graph $H_2(k+3,k)$ is the cycle with a
+pendant path of three vertices.
+
+\begin{theorem}\label{thm:second}
+\begin{enumerate}
+\item[(a)] Let $k\ge3$ be odd, let $n\ge k+3$, and let $G$ be a unicyclic graph with $n$ vertices whose cycle has length $k$. If $G$ is
+isomorphic neither to $H(n,k)$ nor to $H_2(n,k)$, then
+\[
+|D(G)|<|D(H_2(n,k))|<|D(H(n,k))| .
+\]
+Moreover, $|D(H_2(n,k))|$ is strictly increasing in $n$.
+\item[(b)] Let $G$ be a unicyclic graph with $n\ge6$ vertices that is isomorphic neither to $H(n,3)$ nor to $H_2(n,3)$. Then
+$\sminus(G)>\sminus(H_2(n,3))>\sminus(H(n,3))$.
+\item[(c)] Let $G$ be a unicyclic graph with $n\ge8$ vertices that is isomorphic neither to $H(n,5)$ nor to $H_2(n,5)$. Then
+$\splus(G)>\splus(H_2(n,5))>\splus(H(n,5))$.
+\end{enumerate}
+\end{theorem}
+
+So $H_2(n,3)$ is the only unicyclic graph with the second smallest negative square energy, and $H_2(n,5)$ is the only one with the
+second smallest positive square energy. Since $\splus+\sminus=2n$, they also have the second largest positive and the second largest
+negative square energy.
+
 \subsection{Earlier work and the idea of the proof}
 Akbari, Kumar, Mohar, Pragada and Zhang \cite{AKMPZ} computed $\splus$ and $\sminus$ of the cycles and conjectured the sign
 of $D(G)$ for unicyclic graphs: if the cycle has odd length $k$, then $D(G)>0$ for $k\equiv3$ and $D(G)<0$ for
@@ -148,7 +176,10 @@ $k\equiv1\pmod4$. Ning and Zeng \cite{NZ} proved this. They express $D(G)$ as an
 matching polynomials (Lemmas \ref{lem:int} and \ref{lem:uni} below), and this formula is the starting point of our proof as well.
 Akbari, Hu and Liu \cite[Lemma 3.3]{AHL} used the same formula to compare a unicyclic graph with its cycle. For
 $k\equiv1\pmod4$ they obtain $n-\splus(G)\le\sec(\pi/k)-1$, and their argument gives $|D(G)|\le|D(C_k)|$ for all odd $k$.
-We use this comparison in the proof of Theorem \ref{thm:min}. Zhang \cite{Z} had proved lower bounds for the
+The same comparison, with the value of $D(C_k)$, was given shortly before in a machine-written text of 31 August 2026 in the
+repository \cite[Theorem 6.1]{GT}. Theorem A there gives the sign of $D$ for every graph with exactly one odd cycle, and Theorem
+4.1 there gives $D>0$ for graphs such as several triangles that share one edge. The text does not compare unicyclic graphs with each other.
+We use the comparison with the cycle in the proof of Theorem \ref{thm:min}. Zhang \cite{Z} had proved lower bounds for the
 square energies of unicyclic graphs, among them $\min(\splus,\sminus)\ge n-2$.
 
 There is also recent work on graphs with more edges. Correia \cite{C} and Okechukwu \cite{O} prove lower bounds for
@@ -345,7 +376,7 @@ We note two consequences. For every unicyclic graph $G$ whose cycle has odd leng
 \begin{equation}\label{eq:AHL}
 |D(G)|\le2\left(\sec\frac\pi k-1\right),
 \end{equation}
-by Theorem \ref{thm:length} if $G\ne C_k$, and with equality for $G=C_k$. This is the comparison of Akbari, Hu and Liu \cite{AHL}. The
+by Theorem \ref{thm:length} if $G\ne C_k$, and with equality for $G=C_k$. This is the comparison of \cite{AHL} and \cite{GT}. The
 right side decreases when $k$ grows.
 
 As an example of the formulas, for $k=3$ equation \eqref{eq:H} reads
@@ -432,6 +463,90 @@ principal argument, which lies in $(0,\pi)$ if $r=1$ and in $(-\pi,0)$ if $r=3$.
 its ends $P(t)$ would be real. So $\Theta(t)$ has the same sign for all $t>0$, positive for $r=1$ and negative for $r=3$, and
 \eqref{eq:int} gives the theorem.\qed
 
+\section{Proof of Theorem \ref{thm:second}}
+
+\begin{proof}[Proof of (a)]
+Put $h=n-k\ge3$ and $u=t^2$. Let $S$ be the rooted tree with $h$ vertices whose root has $h-2$ children, one of which has one child
+while the others are leaves. By \eqref{eq:rec} the function $\rho$ of this tree is
+\[
+\rho_S(t)=t+\frac{h-3}t+\frac1{t+1/t}=\frac1t\Bigl(u+h-2-\frac1{u+1}\Bigr).
+\]
+In $H_2(n,k)$ only one of the trees $T_i$ has more than one vertex. Its root has one child $v$, and the subtree of $v$ is $S$. So
+$d_i=1/\rho_S$ for this tree, and by Lemma \ref{lem:cycle}
+\begin{equation}\label{eq:H2}
+\frac{M_{H_2(n,k)}}{M_{H_2(n,k)-V(C)}}=M_{C_k}+\frac{M_{P_{k-1}}}{\rho_S} .
+\end{equation}
+For fixed $t$ the number $\rho_S(t)$ is strictly increasing in $h$. So \eqref{eq:H2} is strictly decreasing in $n$, and by \eqref{eq:uni}
+$|D(H_2(n,k))|$ is strictly increasing in $n$. The inequality $|D(H_2(n,k))|<|D(H(n,k))|$ is part of Theorem \ref{thm:length}.
+
+Now let $G$ be isomorphic neither to $H(n,k)$ nor to $H_2(n,k)$. We claim that
+\begin{equation}\label{eq:second}
+\sum_{i=1}^kd_i(t)>\frac1{\rho_S(t)}\qquad\text{for all }t>0 .
+\end{equation}
+By Lemma \ref{lem:cycle}, \eqref{eq:H2} and \eqref{eq:uni} this gives $|D(G)|<|D(H_2(n,k))|$, as in the proof of Theorem \ref{thm:length}.
+
+Call the children of the vertices $c_1,\dots,c_k$ in the trees $T_1,\dots,T_k$ the \emph{top vertices}. By \eqref{eq:rec} the left side of
+\eqref{eq:second} is the sum of $1/\rho_{T_y,y}(t)$ over all top vertices $y$. The subtrees $T_y$ have $h$ vertices together.
+
+Suppose first that there is only one top vertex $y$. Then $T_y$ has $h$ vertices. Let $c$ be the number of children of $y$. If $c=h-1$, then $T_y$
+is the star with centre $y$ and $G$ is $H(n,k)$. If $c=h-2$, then exactly one vertex of $T_y$ is neither $y$ nor a child of $y$. It is a child of a child
+of $y$, so $T_y$ is $S$ and $G$ is $H_2(n,k)$. Hence $c\le h-3$. Every term of the sum in \eqref{eq:rec} is at most $1/t$ by \eqref{eq:tree}, so
+$\rho_{T_y,y}(t)\le t+(h-3)/t<\rho_S(t)$, which proves \eqref{eq:second}.
+
+Suppose now that there are at least two top vertices. Let $a+1$ and $b+1$ be the numbers of vertices of the subtrees of two of them. Then
+$a,b\ge0$ and $a+b\le h-2$. By \eqref{eq:tree} the two terms are at least $t/(u+a)$ and $t/(u+b)$. So it is enough to show
+\[
+\frac1{u+a}+\frac1{u+b}>\frac1R,\qquad R=t\rho_S(t)=u+h-2-\frac1{u+1} .
+\]
+We have $R>u$, because $h\ge3$ and $1/(u+1)<1$. So the inequality is true if $a=0$ or $b=0$. If $a,b\ge1$, then $h\ge4$. The left side is at least
+$4/(2u+a+b)\ge4/(2u+h-2)$, and
+\[
+4R-(2u+h-2)=2u+3h-6-\frac4{u+1}>6-4>0 .
+\]
+This proves \eqref{eq:second}.
+\end{proof}
+
+For the other two parts we need two numbers, as in Lemma \ref{lem:num}.
+
+\begin{lemma}\label{lem:num2}
+We have $D(H_2(6,3))>1.3$ and $|D(H_2(8,5))|>0.15$.
+\end{lemma}
+
+\begin{proof}
+If the cycle is deleted from one of these graphs, a path with three vertices remains, and its characteristic polynomial is $x^3-2x$. By Lemma
+\ref{lem:sachs} the characteristic polynomial of $H_2(6,3)$ is
+\[
+x^6-6x^4+8x^2-1-2(x^3-2x)=(x+1)^2\,p(x),\qquad p(x)=x^4-2x^3-3x^2+6x-1 .
+\]
+From $p(1.35)>0$, $p(1.5)<0$, $p(2.2)<0$ and $p(3)>0$ we see that there is an eigenvalue greater than $1.35$ and smaller than $1.5$, and another one
+greater than $2.2$. So $\splus(H_2(6,3))>1.35^2+2.2^2>6.66$, and $D(H_2(6,3))=2\splus(H_2(6,3))-12>1.3$ by \eqref{eq:half}.
+
+The characteristic polynomial of $H_2(8,5)$ is
+\[
+x^8-8x^6+19x^4-14x^2+1-2(x^3-2x)=(x^2+x-1)\,q(x),\qquad q(x)=x^6-x^5-6x^4+5x^3+8x^2-5x-1 .
+\]
+The coefficients of $q$ have three changes of sign, so by the rule of Descartes $q$ has at most three positive roots. Since
+$q(0)<0$, $q(0.8)>0$, $q(1.48)<0$, $q(2)<0$ and $q(2.17)>0$, it has exactly three, and they are smaller than $0.8$, $1.48$ and $2.17$, respectively.
+The positive root of $x^2+x-1$ has the square $(3-\sqrt5)/2<0.382$. Therefore
+\[
+\splus(H_2(8,5))<0.382+0.64+2.191+4.709=7.922 ,
+\]
+and $D(H_2(8,5))=2\splus(H_2(8,5))-16<-0.15$.
+\end{proof}
+
+\begin{proof}[Proof of (b) and (c)]
+Let $k$ be the length of the cycle of $G$. By Lemma \ref{lem:num2} and the monotonicity in (a) we have $D(H_2(n,3))>1.3$ for $n\ge6$ and
+$D(H_2(n,5))<-0.15$ for $n\ge8$. The inequalities between $H_2(n,k)$ and $H(n,k)$ for $k=3$ and $k=5$ follow from (a) and \eqref{eq:half}.
+
+(b) If $k$ is even or $k\equiv1\pmod4$, then $D(G)\le0$ and $\sminus(G)\ge n>\sminus(H_2(n,3))$. If $k=3$, then $0<D(G)<D(H_2(n,3))$ by (a). If
+$k\equiv3\pmod4$ and $k\ge7$, then $D(G)\le2(\sec(\pi/7)-1)<0.3<D(H_2(n,3))$ by \eqref{eq:AHL} and Lemma \ref{lem:num}. In the last two cases
+$\sminus(G)>\sminus(H_2(n,3))$ by \eqref{eq:half}.
+
+(c) If $k$ is even or $k\equiv3\pmod4$, then $D(G)\ge0$ and $\splus(G)\ge n>\splus(H_2(n,5))$. If $k=5$, then $0>D(G)>D(H_2(n,5))$ by (a). If
+$k\equiv1\pmod4$ and $k\ge9$, then $|D(G)|\le2(\sec(\pi/9)-1)<0.13<|D(H_2(n,5))|$ by \eqref{eq:AHL} and Lemma \ref{lem:num}. In the last two cases
+$\splus(G)>\splus(H_2(n,5))$ by \eqref{eq:half}.
+\end{proof}
+
 \section{The programs}
 
 The proofs above do not use a computer. The repository of this paper contains four small programs that check parts of them.
@@ -478,6 +593,11 @@ Discrete Math. \textbf{339} (2016), 2215-2223.
 
 \bibitem{G}
 C. D. Godsil, \emph{Algebraic Combinatorics}, Chapman and Hall, New York, 1993.
+
+\bibitem{GT}
+graph-theory-AI, \emph{Graph-Theory-LLM-Proofs}, GitHub repository, file \path{attacks/2506.07264__04/output.md}, commit \path{f7676170ae},
+31 August 2026.
+\url{https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/f7676170ae/attacks/2506.07264__04/output.md}
 
 \bibitem{H}
 F.-T. Hu, \emph{The minimum positive square energy of connected graphs with at least two independent cycles}, preprint, Zenodo, 2026.

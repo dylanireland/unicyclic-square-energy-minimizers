@@ -46,6 +46,8 @@ The note proves:
   reaches it.
 - For every odd length of the loop, the shape of this kind is the one for which the two energies differ most among all networks
   with one loop of this length and the same number of points, if there are points outside the loop.
+- The second places are known too: from 6 points on for the negative and from 8 points on for the positive square energy, the only
+  runner-up is the winner with one of its hanging points moved to the end of another one.
 - There is also a rule that says which of the two energies is larger for some networks with several odd loops.
 
 ## The idea
