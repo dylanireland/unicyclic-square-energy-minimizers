@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The unicyclic graphs with the smallest positive and negative square energy"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2027-01-01
+license: MIT
+abstract: >-
+  Abiad, de Lima, Desai, Guo, Hogben and Madrid asked which non-bipartite graphs with exactly one cycle have the smallest
+  positive and the smallest negative square energy. This repository has a note that proves the answer suggested by their
+  computations for graphs with at most 18 vertices: a pentagon with a star attached for the positive square energy and a
+  triangle with a star attached for the negative one, and no other graph. The programs test the statements on examples.
+  Not peer reviewed. The programs are under the MIT License. The note and the text are under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - square energy
+  - unicyclic graph
+  - graph eigenvalues
+  - matching polynomial
+  - extremal graph

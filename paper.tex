@@ -1,0 +1,512 @@
+% The unicyclic graphs with the smallest positive and negative square energy. Dylan Ireland, January 2027.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The unicyclic graphs with the smallest positive and negative square energy}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.5in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\splus}{s^{+}}
+\newcommand{\sminus}{s^{-}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Smallest square energies of unicyclic graphs]{The unicyclic graphs with the smallest positive and negative square energy}
+\author{Dylan Ireland}
+\date{January 2027}
+\subjclass[2020]{05C50, 05C35}
+\keywords{square energy, unicyclic graph, graph eigenvalues, matching polynomial, extremal graph}
+
+\begin{document}
+
+\begin{abstract}
+The positive square energy of a graph is the sum of the squares of the positive eigenvalues of its adjacency matrix,
+and the negative square energy is the same sum over the negative eigenvalues. A unicyclic graph is a connected graph
+with exactly one cycle. Abiad, de Lima, Desai, Guo, Hogben and Madrid computed both energies for all non-bipartite
+unicyclic graphs with at most 18 vertices. They asked whether two graphs that they found are the minimizers for every
+larger number of vertices: a pentagon with a star attached for the positive square energy, and a triangle with a star
+attached for the negative one. In both graphs a leaf of the star is identified with a vertex of the cycle. We prove
+that the answer to both questions is yes, and that the minimizers are unique. More precisely, for every odd cycle
+length we find the unique graph for which the two square energies differ most among the unicyclic graphs with this
+cycle length and a given number of vertices greater than the cycle length. The proof compares matching polynomials
+inside an integral formula of Ning and Zeng. The same formula also gives the sign of the difference of the two square
+energies for a class of graphs with several odd cycles.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Square energies}
+All graphs in this paper are finite and simple. Let $G$ be a graph with $n$ vertices and $m$ edges, and let
+$\lambda_1,\dots,\lambda_n$ be the eigenvalues of its adjacency matrix. The \emph{positive square energy} and the
+\emph{negative square energy} of $G$ are
+\[
+\splus(G)=\sum_{\lambda_i>0}\lambda_i^2,\qquad \sminus(G)=\sum_{\lambda_i<0}\lambda_i^2 .
+\]
+Their sum is the trace of the square of the adjacency matrix, which is $2m$. So everything is known about the pair
+once we know the difference
+\[
+D(G)=\splus(G)-\sminus(G)=\sum_{i=1}^n\lambda_i|\lambda_i| .
+\]
+For a bipartite graph the spectrum is symmetric about $0$, and $D(G)=0$. In this sense $D(G)$ measures the effect of
+odd cycles. For the triangle the eigenvalues are $2,-1,-1$, hence $\splus=4$, $\sminus=2$ and $D=2$.
+
+Elphick, Farber, Goldberg and Wocjan \cite{EFGW} conjectured that $\min(\splus(G),\sminus(G))\ge n-1$ for every connected
+graph with $n$ vertices. This was proved recently by Liu, Tang and Zhang \cite{LTZ}, and Hu, Liu and Wang \cite{HLW}
+determined the cases of equality. Before that, unicyclic graphs, the connected graphs with exactly one cycle, were
+regarded as a particularly difficult case \cite{ADDGHM,AKMPZ}. They have $m=n$, so that
+\begin{equation}\label{eq:half}
+\splus(G)=n+\tfrac12D(G),\qquad \sminus(G)=n-\tfrac12D(G).
+\end{equation}
+
+\subsection{The question}
+For odd $k\ge3$ and $n\ge k+1$ let $H(n,k)$ be the following graph with $n$ vertices. Take a cycle $C_k$, join one new
+vertex $v$ to one vertex of the cycle, and join the remaining $n-k-1$ vertices to $v$ as leaves. For $n\ge k+2$ this is the
+graph called $H_n^k$ in \cite{ADDGHM}, where it is described as the star $K_{1,n-k}$ with one leaf identified with a
+vertex of $C_k$. The graph $H(k+1,k)$ is the cycle with one pendant vertex.
+
+Abiad, de Lima, Desai, Guo, Hogben and Madrid computed the two square energies of all non-bipartite unicyclic graphs with
+$3$ to $18$ vertices. In this range $H(n,5)$ is the minimizer of $\splus$ for $n\ge7$, and $H(n,3)$ is the minimizer of
+$\sminus$ for $n\ge5$. They asked whether this goes on.
+
+\begin{question}[{\cite[Question 4.40]{ADDGHM}}]\label{q}
+Let $G$ be a non-bipartite unicyclic graph on $n\ge19$ vertices. Is $\splus(G)\ge\splus(H(n,5))$? Is
+$\sminus(G)\ge\sminus(H(n,3))$?
+\end{question}
+
+\subsection{Results}
+We show that both answers are yes. The main step treats each cycle length separately.
+
+\begin{theorem}\label{thm:length}
+Let $k\ge3$ be odd, let $n>k$, and let $G$ be a unicyclic graph with $n$ vertices whose cycle has length $k$. If $G$ is not
+isomorphic to $H(n,k)$, then $|D(G)|<|D(H(n,k))|$. Moreover, for $n\ge k+1$ the number $|D(H(n,k))|$ is strictly increasing
+in $n$ and smaller than
+\[
+|D(C_k)|=2\left(\sec\frac{\pi}{k}-1\right).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:min}
+Let $G$ be a unicyclic graph with $n$ vertices.
+\begin{enumerate}
+\item[(a)] If $n\ge4$ and $G$ is not isomorphic to $H(n,3)$, then $\sminus(G)>\sminus(H(n,3))$.
+\item[(b)] If $n\ge6$ and $G$ is not isomorphic to $H(n,5)$, then $\splus(G)>\splus(H(n,5))$.
+\end{enumerate}
+\end{theorem}
+
+Theorem \ref{thm:min} contains the answer to Question \ref{q}, with uniqueness. For at most $18$ vertices it agrees with
+the computation in \cite{ADDGHM}. Since $\splus+\sminus=2n$, the graph $H(n,3)$ is also the unique maximizer of $\splus$
+and $H(n,5)$ is the unique maximizer of $\sminus$ among unicyclic graphs with these numbers of vertices. The small cases that are missing in (b)
+are simple: for $n=5$ the unique minimizer of $\splus$ among the non-bipartite unicyclic graphs is $C_5$, because all others
+contain a triangle and have $\splus>n$ (Lemma \ref{lem:uni} below), and for $n=3$ and $n=4$ there is only one non-bipartite unicyclic graph.
+
+Table \ref{tab} shows the first values. They are rounded to six decimal places and agree with the corresponding entries of
+\cite[Table 4.2]{ADDGHM}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+$n$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$\\
+\midrule
+$\sminus(H(n,3))$ & $5.073208$ & $6.060343$ & $7.051905$ & $8.045829$ & $9.041196$ & $10.037521$ & $11.034519$\\
+$\splus(H(n,5))$ & $5.854800$ & $6.797054$ & $7.786641$ & $8.781530$ & $9.778404$ & $10.776269$ & $11.774708$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The smallest negative and positive square energies of unicyclic graphs with $n$ vertices.}\label{tab}
+\end{table}
+
+The third result is a by-product. It concerns the sign of $D$ for some graphs that may have more than one odd cycle. Here a
+cycle of $G$ is a subgraph, not necessarily an induced one, and $G-V(C)$ is the graph without the vertices of $C$.
+
+\begin{theorem}\label{thm:sign}
+Let $G$ be a graph that contains an odd cycle. Suppose that the lengths of all odd cycles of $G$ are congruent to the same
+number $r\in\{1,3\}$ modulo $4$, and that $G-V(C)$ is a forest for every odd cycle $C$ of $G$. Then $\splus(G)>\sminus(G)$
+if $r=3$, and $\splus(G)<\sminus(G)$ if $r=1$.
+\end{theorem}
+
+Examples with $r=3$ are $K_4$, several triangles that share one edge, and several triangles that share one vertex. An example with
+$r=1$ is given by several pentagons that share one vertex. In all of them trees may be attached to the vertices.
+
+\subsection{Earlier work and the idea of the proof}
+Akbari, Kumar, Mohar, Pragada and Zhang \cite{AKMPZ} computed $\splus$ and $\sminus$ of the cycles and conjectured the sign
+of $D(G)$ for unicyclic graphs: if the cycle has odd length $k$, then $D(G)>0$ for $k\equiv3$ and $D(G)<0$ for
+$k\equiv1\pmod4$. Ning and Zeng \cite{NZ} proved this. They express $D(G)$ as an integral of an explicit function of
+matching polynomials (Lemmas \ref{lem:int} and \ref{lem:uni} below), and this formula is the starting point of our proof as well.
+Akbari, Hu and Liu \cite[Lemma 3.3]{AHL} used the same formula to compare a unicyclic graph with its cycle. For
+$k\equiv1\pmod4$ they obtain $n-\splus(G)\le\sec(\pi/k)-1$, and their argument gives $|D(G)|\le|D(C_k)|$ for all odd $k$.
+We use this comparison in the proof of Theorem \ref{thm:min}. Zhang \cite{Z} had proved lower bounds for the
+square energies of unicyclic graphs, among them $\min(\splus,\sminus)\ge n-2$.
+
+There is also recent work on graphs with more edges. Correia \cite{C} and Okechukwu \cite{O} prove lower bounds for
+$\splus$ of connected graphs with at least $n+1$ edges, and their papers also contain the sign of $D$ for unicyclic graphs. Hu \cite{H} gives
+the unique minimizer of $\splus$ among all connected graphs with $n$ vertices and at least $n+1$ edges, in a preprint for which
+the author asks for verification. One step there compares determinants for every value of the integration variable, which is
+close to what we do here. These papers concern another class of graphs and we do not use them.
+
+What is new here is the comparison of unicyclic graphs with each other. The integrand for $D(G)$ depends on $G$ only
+through the quotient of two matching polynomials. We write this quotient as a polynomial in $k$ quantities, one for each
+vertex of the cycle, which describe the trees that hang there. For trees these quantities obey a simple recursion, and
+the recursion shows that among all trees with a given number of vertices one is best for every value of the integration
+variable at the same time.
+
+\section{The integral formula}
+
+Throughout the paper $t$ is a positive real number. For a graph $J$ with $h$ vertices let $m_j(J)$ be the number of matchings
+of $J$ with exactly $j$ edges, and put
+\[
+M_J(t)=\sum_{j\ge0}m_j(J)\,t^{h-2j}>0 .
+\]
+For the graph without vertices this is $1$. If $J$ is the disjoint union of $J_1$ and $J_2$, then $M_J=M_{J_1}M_{J_2}$. This
+function is the matching polynomial up to signs; see Godsil's book \cite{G}.
+
+\begin{lemma}[{Ning and Zeng \cite[Lemma 2.4]{NZ}}]\label{lem:int}
+For a graph $G$ with eigenvalues $\lambda_1,\dots,\lambda_n$ put $\Theta(t)=\sum_{i=1}^n\arctan(\lambda_i/t)$. Then
+\begin{equation}\label{eq:int}
+D(G)=-\frac4\pi\int_0^\infty t\,\Theta(t)\,dt .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For real $x$ we have $\int_0^\infty x^3/(x^2+t^2)\,dt=\frac\pi2x|x|$, so $D(G)=\frac2\pi\int_0^\infty\sum_i\lambda_i^3/(\lambda_i^2+t^2)\,dt$.
+Since $x^3/(x^2+t^2)=x-t^2x/(x^2+t^2)$ and the eigenvalues have sum $0$,
+\[
+\sum_i\frac{\lambda_i^3}{\lambda_i^2+t^2}=-t^2\sum_i\frac{\lambda_i}{\lambda_i^2+t^2}=t^2\,\Theta'(t) .
+\]
+Hence $D(G)=\frac2\pi\int_0^\infty t^2\,\Theta'(t)\,dt$. The function $\Theta$ is bounded, and for $t\to\infty$ it is $O(t^{-3})$,
+again because the eigenvalues have sum $0$. So $t^2\,\Theta(t)$ tends to $0$ for $t\to0$ and for $t\to\infty$, and integration by
+parts gives \eqref{eq:int}.
+\end{proof}
+
+The number $\Theta(t)$ is an argument of the product
+\[
+P(t)=\prod_{j=1}^n(t+i\lambda_j),
+\]
+because every factor has positive real part and principal argument $\arctan(\lambda_j/t)$. So $\Theta$ is the continuous
+choice of $\arg P(t)$ on $(0,\infty)$ that tends to $0$ for $t\to\infty$.
+
+\begin{lemma}\label{lem:sachs}
+For every graph $G$,
+\begin{equation}\label{eq:sachs}
+P(t)=\sum_S(-2)^{c(S)}\,i^{-|V(S)|}\,M_{G-V(S)}(t),
+\end{equation}
+where $S$ runs over all sets of pairwise vertex-disjoint cycles of $G$, including the empty set, $c(S)$ is the number of cycles
+in $S$ and $V(S)$ is the set of their vertices.
+\end{lemma}
+
+\begin{proof}
+This is the theorem of Sachs \cite{S} on the coefficients of the characteristic polynomial, sorted by the cycles that occur. We recall the short proof. Let $A$
+be the adjacency matrix and expand $\det(xI-A)$ as a sum over permutations. In a term that is not zero, the fixed points of the
+permutation contribute $x$ each, the cycles of length $2$ are edges of $G$, and the cycles of length $\ell\ge3$ run along
+cycles of $G$. A cycle of length $\ell\ge2$ contributes $(-1)^{\ell-1}$ to the sign of the permutation and $(-1)^\ell$ through the entries of $-A$,
+together $-1$. Every cycle of $G$ can be run through in two directions. Therefore
+\[
+\det(xI-A)=\sum_S(-2)^{c(S)}\sum_{j\ge0}(-1)^jm_j(G-V(S))\,x^{n-|V(S)|-2j} .
+\]
+For $x=it$ the inner sum is $i^{\,n-|V(S)|}M_{G-V(S)}(t)$. Since $P(t)=(-i)^n\det(itI-A)$ and $(-i)^n=i^{-n}$, the claim follows.
+\end{proof}
+
+\begin{lemma}[Ning and Zeng \cite{NZ}]\label{lem:uni}
+Let $G$ be a unicyclic graph whose cycle $C$ has odd length $k$, and let $F=G-V(C)$. Put $\varepsilon=1$ if $k\equiv3\pmod4$ and
+$\varepsilon=-1$ if $k\equiv1\pmod4$. Then
+\begin{equation}\label{eq:uni}
+D(G)=\varepsilon\,\frac4\pi\int_0^\infty t\arctan\left(\frac{2M_F(t)}{M_G(t)}\right)dt .
+\end{equation}
+In particular $D(G)>0$ if $k\equiv3\pmod4$, and $D(G)<0$ if $k\equiv1\pmod4$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:sachs} the set $S$ is empty or consists of $C$, so $P(t)=M_G(t)-2i^{-k}M_F(t)$. Here $i^{-k}=\varepsilon i$, hence
+$P(t)=M_G(t)-2\varepsilon i\,M_F(t)$. The real part is positive for all $t>0$. So the continuous argument that tends to $0$ is the
+principal one, and $\Theta(t)=-\varepsilon\arctan(2M_F(t)/M_G(t))$. Now use \eqref{eq:int}.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:length}}
+
+\subsection{Rooted trees}
+For a tree $T$ with root $x$ put
+\[
+\rho_{T,x}(t)=\frac{M_T(t)}{M_{T-x}(t)} .
+\]
+If $y$ is a child of $x$, let $T_y$ be the subtree that consists of $y$ and its descendants, with root $y$.
+
+\begin{lemma}\label{lem:tree}
+Let $T$ be a tree with $h$ vertices and root $x$. Then
+\begin{equation}\label{eq:rec}
+\rho_{T,x}(t)=t+\sum_{y}\frac1{\rho_{T_y,y}(t)},
+\end{equation}
+where $y$ runs over the children of $x$, and
+\begin{equation}\label{eq:tree}
+t\le\rho_{T,x}(t)\le t+\frac{h-1}t .
+\end{equation}
+If $T$ is the star with centre $x$, then the second inequality is an equality for all $t$. For every other rooted tree it is strict for
+all $t$.
+\end{lemma}
+
+\begin{proof}
+The matchings of $T$ that do not cover $x$ are the matchings of $T-x$. Those that contain the edge $xy$ correspond to the matchings
+of $T-x-y$. Counting the powers of $t$, we get $M_T=t\,M_{T-x}+\sum_yM_{T-x-y}$. The forest $T-x$ is the disjoint union of the trees
+$T_y$, and $T-x-y$ differs from it only in that $T_y$ is replaced by $T_y-y$. Division by $M_{T-x}$ gives \eqref{eq:rec}.
+
+By induction on $h$ every term of the sum in \eqref{eq:rec} is positive and at most $1/t$. Let $c$ be the number of children of $x$. Then $c\le h-1$, and
+$t\le\rho_{T,x}(t)\le t+c/t$, which proves \eqref{eq:tree}. If $c<h-1$, the second inequality in \eqref{eq:tree} is strict. If
+$c=h-1$, then all vertices other than $x$ are children of $x$ and leaves, so $T$ is the star with centre $x$, every $\rho_{T_y,y}(t)$
+is $t$, and equality holds.
+\end{proof}
+
+\subsection{The cycle}
+Let $G$ be a unicyclic graph with $n$ vertices whose cycle $C$ has the vertices $c_1,\dots,c_k$ in this order, where $k$ is odd. If we
+delete the $k$ edges of $C$, we get trees $T_1,\dots,T_k$ with $c_i\in T_i$. We take $c_i$ as the root of $T_i$ and write
+\[
+\rho_{T_i,c_i}(t)=t+d_i(t) .
+\]
+By Lemma \ref{lem:tree}, $d_i(t)\ge0$. If $T_i$ has only one vertex, then $d_i=0$.
+
+\begin{lemma}\label{lem:cycle}
+Let $F=G-V(C)$, and let $P_{k-1}$ be the path with $k-1$ vertices. Then for all $t>0$
+\begin{equation}\label{eq:cycle}
+\frac{M_G(t)}{M_F(t)}\ge M_{C_k}(t)+M_{P_{k-1}}(t)\sum_{i=1}^kd_i(t),
+\end{equation}
+with equality if at most one of the trees $T_i$ has more than one vertex.
+\end{lemma}
+
+\begin{proof}
+Sort the matchings of $G$ by the set $N$ of cycle edges that they contain, which is a matching of $C_k$. The remaining edges
+form a matching of the disjoint union of the trees $T_i$ for which $c_i$ is not covered by $N$ and the forests $T_i-c_i$ for which $c_i$
+is covered by $N$. Since $M_F=\prod_iM_{T_i-c_i}$, division by $M_F$ gives
+\[
+\frac{M_G(t)}{M_F(t)}=\Phi\bigl(t+d_1(t),\dots,t+d_k(t)\bigr),\qquad
+\Phi(r_1,\dots,r_k)=\sum_N\ \prod_{c_i\text{ not covered by }N}r_i ,
+\]
+where $N$ runs over the matchings of $C_k$. The polynomial $\Phi$ has nonnegative coefficients and degree at most $1$ in every variable. At the
+point $(t,\dots,t)$ its value is $M_{C_k}(t)$, and its derivative with respect to $r_i$ is the same sum over the matchings of the
+path $C_k-c_i$, which is $M_{P_{k-1}}(t)$. Now expand $\Phi$ about $(t,\dots,t)$ in powers of the $d_i$. All terms are nonnegative,
+the terms of degree at most $1$ are the right side of \eqref{eq:cycle}, and all other terms contain a product $d_id_j$ with $i\ne j$.
+\end{proof}
+
+\subsection{The best tree}
+\begin{proof}[Proof of Theorem \ref{thm:length}]
+Put
+\[
+d^*(t)=\frac1{t+(n-k-1)/t} .
+\]
+Suppose that $T_i$ has more than one vertex, and let $y$ be a child of $c_i$. The subtree $T_y$ has no vertex on the cycle, so it
+has at most $n-k$ vertices. By \eqref{eq:rec} and \eqref{eq:tree},
+\begin{equation}\label{eq:best}
+d_i(t)\ge\frac1{\rho_{T_y,y}(t)}\ge d^*(t) .
+\end{equation}
+In the graph $H(n,k)$ exactly one of the trees has more than one vertex. Its root has one child, and the subtree of this child is a star with
+$n-k$ vertices and the child as centre. So \eqref{eq:best} holds with equality for this tree, and by Lemma \ref{lem:cycle}
+\begin{equation}\label{eq:H}
+\frac{M_{H(n,k)}}{M_{H(n,k)-V(C)}}=M_{C_k}+M_{P_{k-1}}\,d^* .
+\end{equation}
+
+Now let $G$ be as in the theorem and not isomorphic to $H(n,k)$. Since $n>k$, at least one tree $T_i$ has more than one vertex. We claim that
+\begin{equation}\label{eq:strict}
+\sum_{j=1}^kd_j(t)>d^*(t)\qquad\text{for all }t>0 .
+\end{equation}
+If two of the trees have more than one vertex, the sum is at least $2d^*(t)$ by \eqref{eq:best}. Otherwise let $T_i$ be the only such tree.
+If $c_i$ has two or more children, then by \eqref{eq:rec} the number $d_i(t)$ is a sum of at least two positive terms. For one child $y$ the term is
+$1/\rho_{T_y,y}(t)\ge d^*(t)$ by \eqref{eq:best}, so $d_i(t)>d^*(t)$. If $c_i$ has exactly one child $y$, then $T_y$ has $n-k$ vertices. It is not the star with
+centre $y$, because then $G$ would be $H(n,k)$. So $\rho_{T_y,y}(t)<t+(n-k-1)/t$ by Lemma \ref{lem:tree}, and again $d_i(t)>d^*(t)$.
+This proves \eqref{eq:strict}.
+
+By Lemma \ref{lem:cycle}, \eqref{eq:H} and \eqref{eq:strict}, the quotient $M_G/M_F$ is for every $t>0$ greater than the corresponding
+quotient for $H(n,k)$. The function $\arctan$ is increasing, so the integrand in \eqref{eq:uni} is for every $t>0$ smaller for $G$
+than for $H(n,k)$. Hence $|D(G)|<|D(H(n,k))|$.
+
+For fixed $t$ the number $d^*(t)$ is strictly decreasing in $n$. So the quotient \eqref{eq:H} is strictly decreasing in $n$, and
+$|D(H(n,k))|$ is strictly increasing. For $G=C_k$ all $d_i$ are $0$ and the quotient is $M_{C_k}$, which is smaller than
+\eqref{eq:H}. So $|D(H(n,k))|<|D(C_k)|$.
+
+It remains to compute $D(C_k)$, which was done in \cite[Section 9]{AKMPZ}. The eigenvalues of $C_k$ are $2\cos(2\pi j/k)$ for integers $j$ with $|j|\le(k-1)/2$. They are positive exactly for
+$|j|\le J$, where $J=\lfloor k/4\rfloor$. Since $4\cos^2\alpha=2+2\cos2\alpha$,
+\[
+\splus(C_k)=2(2J+1)+2\,\frac{\sin\bigl((2J+1)2\pi/k\bigr)}{\sin(2\pi/k)} .
+\]
+If $k=4J+3$, then $2(2J+1)=k-1$ and the quotient of the sines is $\sin(\pi/k)/\sin(2\pi/k)=\frac12\sec(\pi/k)$, so $\splus(C_k)=k-1+\sec(\pi/k)$. If $k=4J+1$, then
+$2(2J+1)=k+1$ and the quotient is $-\frac12\sec(\pi/k)$, so $\splus(C_k)=k+1-\sec(\pi/k)$. In both cases \eqref{eq:half} gives $|D(C_k)|=2(\sec(\pi/k)-1)$.
+\end{proof}
+
+We note two consequences. For every unicyclic graph $G$ whose cycle has odd length $k$,
+\begin{equation}\label{eq:AHL}
+|D(G)|\le2\left(\sec\frac\pi k-1\right),
+\end{equation}
+by Theorem \ref{thm:length} if $G\ne C_k$, and with equality for $G=C_k$. This is the comparison of Akbari, Hu and Liu \cite{AHL}. The
+right side decreases when $k$ grows.
+
+As an example of the formulas, for $k=3$ equation \eqref{eq:H} reads
+\[
+t^3+3t+\frac{(t^2+1)\,t}{t^2+n-4}=\frac{t\,(t^4+nt^2+3n-11)}{t^2+n-4} ,
+\]
+in agreement with the matching numbers $1$, $n$ and $3n-11$ of $H(n,3)$.
+
+\section{Proof of Theorem \ref{thm:min}}
+
+We need two numerical facts.
+
+\begin{lemma}\label{lem:num}
+We have
+\[
+D(H(4,3))>1.4>0.3>2\left(\sec\frac\pi7-1\right)\qquad\text{and}\qquad
+|D(H(6,5))|>0.24>0.13>2\left(\sec\frac\pi9-1\right).
+\]
+\end{lemma}
+
+\begin{proof}
+From $\cos x\ge1-x^2/2$ and $\pi<22/7$ we get $\cos(\pi/7)>0.899$ and $\cos(\pi/9)>0.939$. This gives
+$2(\sec(\pi/7)-1)<0.23$ and $2(\sec(\pi/9)-1)<0.13$.
+
+The characteristic polynomials of the two graphs follow from Lemma \ref{lem:sachs} or by direct calculation. The graph $H(4,3)$ is the triangle with a pendant vertex, with
+\[
+p(x)=x^4-4x^2-2x+1 .
+\]
+Since $p(2.17)<-0.001$ and $p(x)\to\infty$ for $x\to\infty$, the largest eigenvalue is greater than $2.17$. So $\splus(H(4,3))>2.17^2>4.7$, and
+$D(H(4,3))=2\splus(H(4,3))-8>1.4$ by \eqref{eq:half}.
+
+The graph $H(6,5)$ is the pentagon with a pendant vertex. It has the matching numbers $1$, $6$, $8$ and $1$, and one vertex remains if the pentagon is deleted. So its
+characteristic polynomial is
+\[
+x^6-6x^4+8x^2-2x-1=(x-1)(x^2+x-1)(x^3-4x-1) .
+\]
+The positive roots are $1$, $(\sqrt5-1)/2$ and the only positive root $\alpha$ of $x^3-4x-1$. Since $2.12^3-4\cdot2.12-1>0.04$, we have
+$\alpha<2.12$. Therefore
+\[
+\splus(H(6,5))<1+\frac{3-\sqrt5}2+2.12^2<1+0.382+4.495=5.877 ,
+\]
+and $D(H(6,5))=2\splus(H(6,5))-12<-0.24$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:min}]
+Let $k$ be the length of the cycle of $G$. If $k$ is even, then $G$ is bipartite and $\splus(G)=\sminus(G)=n$. By Lemma \ref{lem:uni} and \eqref{eq:half} we have
+$\sminus(H(n,3))<n$ for $n\ge4$ and $\splus(H(n,5))<n$ for $n\ge6$. So we may assume that $k$ is odd.
+
+(a) Let $n\ge4$ and let $G$ be not isomorphic to $H(n,3)$.
+\begin{itemize}
+\item If $k\equiv1\pmod4$, then $D(G)<0$, so $\sminus(G)>n>\sminus(H(n,3))$.
+\item If $k=3$, then $0<D(G)<D(H(n,3))$ by Lemma \ref{lem:uni} and Theorem \ref{thm:length}, so $\sminus(G)>\sminus(H(n,3))$ by \eqref{eq:half}.
+\item If $k\equiv3\pmod4$ and $k\ge7$, then by \eqref{eq:AHL}, Lemma \ref{lem:num} and the monotonicity in Theorem \ref{thm:length}
+\[
+D(G)\le2\left(\sec\frac\pi k-1\right)\le2\left(\sec\frac\pi7-1\right)<D(H(4,3))\le D(H(n,3)),
+\]
+and again $\sminus(G)>\sminus(H(n,3))$.
+\end{itemize}
+
+(b) Let $n\ge6$ and let $G$ be not isomorphic to $H(n,5)$.
+\begin{itemize}
+\item If $k\equiv3\pmod4$, then $D(G)>0$, so $\splus(G)>n>\splus(H(n,5))$.
+\item If $k=5$, then $|D(G)|<|D(H(n,5))|$ by Theorem \ref{thm:length}, and both differences are negative, so $\splus(G)>\splus(H(n,5))$.
+\item If $k\equiv1\pmod4$ and $k\ge9$, then as before
+\[
+|D(G)|\le2\left(\sec\frac\pi k-1\right)\le2\left(\sec\frac\pi9-1\right)<|D(H(6,5))|\le|D(H(n,5))|,
+\]
+and again $\splus(G)>\splus(H(n,5))$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:sign}}
+
+Consider the terms of \eqref{eq:sachs}. If $|V(S)|$ is even, the term is real. If $|V(S)|$ is odd, then $S$ contains an odd cycle
+$C$. The other cycles of $S$ lie in $G-V(C)$, which is a forest, so $S=\{C\}$. Hence the imaginary part of $P(t)$ is
+\[
+\operatorname{Im}P(t)=-2\sum_C\operatorname{Im}\bigl(i^{-|V(C)|}\bigr)\,M_{G-V(C)}(t),
+\]
+where $C$ runs over the odd cycles of $G$. There is at least one of them. For $|V(C)|\equiv1\pmod4$ we have $i^{-|V(C)|}=-i$, and for $|V(C)|\equiv3\pmod4$
+we have $i^{-|V(C)|}=i$. So $\operatorname{Im}P(t)$ is positive for all $t>0$ if $r=1$, and negative for all $t>0$ if $r=3$.
+
+In particular $P(t)$ is never real. The continuous argument $\Theta(t)$ of $P(t)$ tends to $0$ for $t\to\infty$. For large $t$ it is therefore the
+principal argument, which lies in $(0,\pi)$ if $r=1$ and in $(-\pi,0)$ if $r=3$. It cannot leave this interval, because at
+its ends $P(t)$ would be real. So $\Theta(t)$ has the same sign for all $t>0$, positive for $r=1$ and negative for $r=3$, and
+\eqref{eq:int} gives the theorem.\qed
+
+\section{The programs}
+
+The proofs above do not use a computer. The repository of this paper contains four small programs that check parts of them.
+\begin{itemize}
+\item \file{certificate.py} (Python, only fractions of integers) encloses all roots of the two characteristic polynomials in
+Lemma \ref{lem:num} in short intervals with rational ends. It finds
+$D(H(4,3))=1.612126\ldots$ and $D(H(6,5))=-0.290400\ldots$ and confirms that these numbers exceed the bounds $2(\sec(\pi/7)-1)$ and
+$2(\sec(\pi/9)-1)$ in absolute value.
+\item \file{test\_formula.cpp} compares \eqref{eq:uni}, evaluated by numerical integration, with the eigenvalues. It also checks the sign of $D(G)$ and the inequality \eqref{eq:AHL}. It takes $300$
+unicyclic graphs for each of the cycle lengths $3,5,7,9,11$, the cycle itself and $299$ random graphs with at most $15$ vertices.
+\item \file{test\_extremal.cpp} compares random unicyclic graphs with $H(n,k)$ as in Theorem \ref{thm:length}, for $k=3,5,7,9$ and
+$k<n\le\min(k+9,17)$. In our run it tested $10704$ graphs. The largest quotient $|D(G)|/|D(H(n,k))|$ was about $0.9955$. It also prints the values from which
+Table \ref{tab} was made.
+\item \file{test\_sign.cpp} makes $400000$ random connected graphs with $4$ to $11$ vertices and tests Theorem \ref{thm:sign} on those that satisfy its
+hypothesis. In our run these were $30212$ graphs with $r=1$ and $130672$ with $r=3$.
+\end{itemize}
+No test failed. The three test programs use floating point numbers and random graphs. They are evidence against mistakes and not part of the proof.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+
+\bibitem{ADDGHM}
+A. Abiad, L. de Lima, D. N. Desai, K. Guo, L. Hogben and J. Madrid, \emph{Positive and negative square energies of graphs},
+Electron. J. Linear Algebra \textbf{39} (2023), 307-326. \url{https://arxiv.org/abs/2303.11930}
+
+\bibitem{AHL}
+S. Akbari, F.-T. Hu and Y.-Y. Liu, \emph{Positive square energy of graphs with minimum degree at least two}, preprint, 2026.
+\url{https://arxiv.org/abs/2609.06778}
+
+\bibitem{AKMPZ}
+S. Akbari, H. Kumar, B. Mohar, S. Pragada and S. Zhang, \emph{Refinement of a conjecture on positive square energy of graphs},
+preprint, 2025. \url{https://arxiv.org/abs/2506.07264}
+
+\bibitem{C}
+T. Correia, \emph{Positive square energy beyond the unicyclic threshold}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25261308}
+
+\bibitem{EFGW}
+C. Elphick, M. Farber, F. Goldberg and P. Wocjan, \emph{Conjectured bounds for the sum of squares of positive eigenvalues of a graph},
+Discrete Math. \textbf{339} (2016), 2215-2223.
+
+\bibitem{G}
+C. D. Godsil, \emph{Algebraic Combinatorics}, Chapman and Hall, New York, 1993.
+
+\bibitem{H}
+F.-T. Hu, \emph{The minimum positive square energy of connected graphs with at least two independent cycles}, preprint, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25405317}
+
+\bibitem{HLW}
+F.-T. Hu, Y.-Y. Liu and Y. Wang, \emph{Extremal graphs for a conjecture on the square energy of graphs}, preprint, 2026.
+\url{https://arxiv.org/abs/2608.17329}
+
+\bibitem{LTZ}
+Y. Liu, Q. Tang and S. Zhang, \emph{The positive and negative square-energy conjecture}, preprint, 2026.
+\url{https://arxiv.org/abs/2607.18031}
+
+\bibitem{NZ}
+B. Ning and J. Zeng, \emph{A proof of a conjecture on positive and negative square energies of unicyclic graphs}, preprint, 2026.
+\url{https://arxiv.org/abs/2605.24668}
+
+\bibitem{O}
+O. Okechukwu, \emph{Positive square energy above the unicyclic threshold}, preprint, Hexagon, 2026.
+\url{https://hexagonmath.org/2612.03850}
+
+\bibitem{S}
+H. Sachs, \emph{Beziehungen zwischen den in einem Graphen enthaltenen Kreisen und seinem charakteristischen Polynom}, Publ. Math.
+Debrecen \textbf{11} (1964), 119-134.
+
+\bibitem{Z}
+S. Zhang, \emph{Extremal values for the square energies of graphs}, preprint, 2024.
+\url{https://arxiv.org/abs/2409.15504}
+
+\end{thebibliography}
+
+\end{document}
