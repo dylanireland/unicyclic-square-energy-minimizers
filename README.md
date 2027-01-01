@@ -6,6 +6,8 @@ Six mathematicians compared all networks of a certain kind with up to 18 points.
 few very small cases, and they asked whether this goes on for ever [1]. The note in this repository, [paper.tex](paper.tex),
 proves that it does.
 
+The paper is on Hexagon: [hexagon:2701.00400](https://hexagonmath.org/2701.00400).
+
 ## Networks and their numbers
 
 A network (a graph) has points, and some pairs of points are joined by lines. Write a number on every point. Now replace the

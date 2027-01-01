@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2027-01-01
+url: "https://hexagonmath.org/2701.00400"
 license: MIT
 abstract: >-
   Abiad, de Lima, Desai, Guo, Hogben and Madrid asked which non-bipartite graphs with exactly one cycle have the smallest
